@@ -9,14 +9,10 @@
 
 detect_file_type <- function(input)
 {
-  file_extensions <- tools::file_ext(list.files(input))
+  most_common_extension(tools::file_ext(list.files(input)))
+}
 
-  file_extensions_count <- table(file_extensions)
-
-  freq_max <- names(file_extensions_count[which.max(file_extensions_count)])
-
-
-  return(freq_max)
-
-
+most_common_extension <- function(extensions) {
+  counts <- table(extensions)
+  names(counts[which.max(counts)])
 }
