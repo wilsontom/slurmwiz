@@ -4,22 +4,50 @@
 \alias{slurm_convert}
 \title{Convert Raw Files using msconvert and SLURM}
 \usage{
-slurm_convert(input, output, format_out, conversion_args)
+slurm_convert(
+  input,
+  output,
+  format_out,
+  conversion_args,
+  array = FALSE,
+  files_per_task = 1L,
+  max_concurrent = NULL
+)
 }
 \arguments{
-\item{input}{the absolute file path of the directory of raw files for conversion}
+\item{input}{Absolute path to the directory containing the inputs.}
 
-\item{output}{the absolute file path where converted data files will be saved to}
+\item{output}{Absolute path to the directory for converted files.}
 
-\item{format_out}{a character string of \code{msconvert} format for conversioin.}
+\item{format_out}{An \code{msconvert} output format such as \code{"mzML"}.}
 
-\item{conversion_args}{a character string of \code{msconvert} arguments without the \code{--filter} prefix (ie, \verb{peakPicking true 1-})}
+\item{conversion_args}{A character vector of filters without the \code{--filter}
+prefix, or \code{NULL} for no filters.}
+
+\item{array}{Set to \code{TRUE} to submit a SLURM job array.}
+
+\item{files_per_task}{Positive whole number of inputs per array task. Defaults to one.}
+
+\item{max_concurrent}{Optional positive whole number of array tasks that can run
+at once. By default, SLURM applies the cluster's scheduling limits.}
+}
+\value{
+Invisibly, \code{NULL}. \code{sbatch} prints the submitted job ID.
 }
 \description{
-Convert raw mass spectrometry files using a combination of singularity, t
+Submit mass spectrometry data conversions to SLURM using msconvert in Apptainer.
+}
+\details{
+Array mode assigns the visible top-level inputs with the most common
+nonempty extension to tasks at submission time. This includes directory-based
+datasets. All tasks share the same output format and filters. Increase
+\code{files_per_task} if the number of tasks would exceed the cluster's array limit.
+Each array task creates a private Wine prefix under \code{SLURM_TMPDIR}, \code{TMPDIR},
+or \verb{/dev/shm}, in that order, and removes it on exit.
 }
 \examples{
 \dontrun{
-slurm_convert(input = 'hpc/storage/my_raw_data', output = 'hpc/home/my_converted_data', format_out = 'mzML', conversion_args = c('peakPicking true 1-'))
+slurm_convert('/scratch/raw', '/scratch/mzml', 'mzML', 'peakPicking true 1-',
+              array = TRUE, files_per_task = 5, max_concurrent = 20)
 }
 }
