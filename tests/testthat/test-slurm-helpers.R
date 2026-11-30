@@ -60,8 +60,8 @@ test_that("format_conversion_args assembles the msconvert flags", {
   expect_equal(
     args,
     paste0(
-      " --ignoreUnknownInstrumentError  --mzML ",
-      '--filter "peakPicking true 1-" --filter "msLevel 1"'
+      " --ignoreUnknownInstrumentError '--mzML' ",
+      "--filter 'peakPicking true 1-' --filter 'msLevel 1'"
     )
   )
 })
@@ -81,13 +81,13 @@ test_that("build_singularity_command includes all bound paths and arguments", {
     tmp_my_wine_prefix = "/tmp/wine",
     image = "/images/pwiz.sif",
     conversion_args = ' --ignoreUnknownInstrumentError  --mzML --filter "peakPicking true 1-"',
-    file_ext = "raw"
+    input_files = "/data/*.raw"
   )
 
-  expect_match(command, "singularity exec --cleanenv -B /data/in:/data", fixed = TRUE)
-  expect_match(command, "-B /data/out:/outpath", fixed = TRUE)
+  expect_match(command, "singularity exec --cleanenv -B '/data/in':/data", fixed = TRUE)
+  expect_match(command, "-B '/data/out':/outpath", fixed = TRUE)
   expect_match(command, "-B /tmp/wine:/mywineprefix", fixed = TRUE)
-  expect_match(command, "/images/pwiz.sif mywine msconvert", fixed = TRUE)
+  expect_match(command, "'/images/pwiz.sif' mywine msconvert", fixed = TRUE)
   expect_match(command, '--filter "peakPicking true 1-"', fixed = TRUE)
   expect_match(command, "/data/*.raw -o /outpath", fixed = TRUE)
 })
@@ -131,6 +131,6 @@ test_that("submit_slurm_job calls system with sbatch", {
     .package = "slurmwiz"
   )
 
-  expect_equal(slurmwiz:::submit_slurm_job("/tmp/example.slurm"), 0)
-  expect_equal(captured_command, "sbatch /tmp/example.slurm")
+  expect_equal(slurmwiz:::submit_slurm_job("/tmp/example job.slurm"), 0)
+  expect_equal(captured_command, "sbatch '/tmp/example job.slurm'")
 })
