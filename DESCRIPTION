@@ -1,7 +1,7 @@
 Package: slurmwiz
 Type: Package
 Title: Convert Raw Mass Spectrometry Files
-Version: 0.1.4
+Version: 0.2.0
 Authors@R: c(
     person("Tom", "Wilson", , "tpw2@aber.ac.uk", c("aut", "cre")))
 Author: Tom Wilson [aut, cre]

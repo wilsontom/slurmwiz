@@ -1,6 +1,6 @@
-# slurmwiz (development version)
+# slurmwiz v0.2.0
 
-* Add opt-in SLURM job arrays to `slurm_convert()`, with configurable inputs per task and a limit on concurrent tasks.
+* `slurm_convert(array = TRUE)` submits one Slurm job array with a shared output format and filters. Use `files_per_task` to group inputs and `max_concurrent` to limit simultaneous tasks. Each task gets its own logs.
 
 # slurmwiz v0.1.4
 

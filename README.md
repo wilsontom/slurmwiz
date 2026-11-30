@@ -39,7 +39,7 @@ One the `system_config_file.yml` is completem, then the package can be built and
 
 `R CMD build slurmwiz`
 
-`R CMD INSTALL slurmwiz_0.1.4.tar.gz`
+`R CMD INSTALL slurmwiz_0.2.0.tar.gz`
 
 
 
