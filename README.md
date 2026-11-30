@@ -55,4 +55,29 @@ slurm_convert(input = '/scratch/my_raw_files', output = '/scratch/my_mzml_data',
 
 ```
 
+For larger batches, set `array = TRUE` to submit the whole directory with one
+`sbatch` call. Each task converts one input by default. All tasks use the same
+output format and filters.
+
+```r
+slurm_convert(
+  input = '/scratch/my_raw_files',
+  output = '/scratch/my_mzml_data',
+  format_out = 'mzML',
+  conversion_args = 'peakPicking true 1-',
+  array = TRUE,
+  files_per_task = 5,
+  max_concurrent = 20
+)
+```
+
+With these settings, 3,000 inputs form 600 tasks, with up to 20 running at once.
+Increase `files_per_task` if needed to fit your cluster's job array limit.
+The submitted script records the top-level inputs with the most common nonempty
+extension, including directory-based datasets such as `.d` or `.raw`.
+The input directory, output directory and container image must be accessible
+from the compute nodes. Each task creates and removes its own Wine prefix in
+`SLURM_TMPDIR`, `TMPDIR` or `/dev/shm`, in that order.
+Array logs use `myScript.o<job_id>_<task_id>` and `myScript.e<job_id>_<task_id>`.
+
 
