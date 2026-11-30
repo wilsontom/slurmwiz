@@ -4,3 +4,6 @@
 .Ruserdata
 AGENTS.md
 /.quarto/
+/*.Rcheck/
+/..Rcheck/
+/slurmwiz_*.tar.gz
