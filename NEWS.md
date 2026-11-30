@@ -1,3 +1,7 @@
+# slurmwiz (development version)
+
+* Add opt-in SLURM job arrays to `slurm_convert()`, with configurable inputs per task and a limit on concurrent tasks.
+
 # slurmwiz v0.1.4
 
 * Add GitHub Actions coverage workflow and README badge
