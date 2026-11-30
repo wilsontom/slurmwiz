@@ -8,8 +8,7 @@ Author: Tom Wilson [aut, cre]
 Maintainer: Tom Wilson <tpw2@aber.ac.uk>
 Description: Wrapper for converting raw mass spectrometry data files using the pwiz docker container through apptainer on a high performance computer (HPC) cluster running SLRUM workload manager.
 License: GPL (>= 3)
-Imports: yaml,
-         glue
+Imports: yaml
 Suggests:
     pkgload,
     testthat (>= 3.0.0),
